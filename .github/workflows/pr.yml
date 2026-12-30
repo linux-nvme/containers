@@ -13,6 +13,10 @@ name: "PR build"
 on:
   pull_request:
     paths:
+      - distros.yaml
+      - bundles.yaml
+      - 'templates/**'
+      - 'containerdisks/**'
       - 'projects/**'
       - '.github/workflows/**'
 
@@ -26,6 +30,6 @@ concurrency:
 jobs:
   images:
     name: Images
-    uses: linux-nvme/ci-containers/.github/workflows/images.yml@049389e3d6617646420625e996be9d48be6e88ed
+    uses: linux-nvme/ci-containers/.github/workflows/images.yml@9a23d145cb636041a3641d87f097036b2d2d7d24
     with:
       publish: false

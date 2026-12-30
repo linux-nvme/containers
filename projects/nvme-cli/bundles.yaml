@@ -89,7 +89,7 @@ bundles:
       - curl
       - libarchive
 
-  # For all arches; the toolchain of each arch is in config/distros.yaml.
+  # For all arches; the toolchain of each arch is in distros.yaml.
   cross:
     ubuntu:
       - meson

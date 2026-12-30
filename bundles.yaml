@@ -1,0 +1,35 @@
+---
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Copyright (C) 2026 Daniel Wagner
+#
+# Author: Daniel Wagner <wagi@monom.org>
+
+version: 1
+
+# Bundles for all projects. The bundles of a single project are in its config.
+bundles:
+  # The packages blktests-ci needs to set up a VM, e.g. nvme-cli to prepare the
+  # NVMe drives. It installs what is missing at each boot, see vm-init.sh.j2 there.
+  kubevirt-runner:
+    debian:
+      - sudo
+      - podman
+      - jq
+      - nvme-cli
+      - sg3-utils
+      - lsscsi
+    fedora:
+      - sudo
+      - podman
+      - jq
+      - nvme-cli
+      - sg3_utils
+      - lsscsi
+    tumbleweed:
+      - sudo
+      - podman
+      - jq
+      - nvme-cli
+      - sg3_utils
+      - lsscsi
