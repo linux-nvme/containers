@@ -1,0 +1,30 @@
+---
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Copyright (C) 2026 Daniel Wagner
+#
+# Author: Daniel Wagner <wagi@monom.org>
+
+version: 1
+
+images:
+  - name: "nvme-cli-{distro}"
+    description: "nvme-cli CI container ({distro})"
+    bundles: [nvme, muon-dep, musl, coverage, analyzers, docs, python]
+    distros: [debian]
+    tools: [muon]
+
+  - name: "nvme-cli-{distro}"
+    description: "nvme-cli CI container ({distro})"
+    bundles: [nvme, analyzers, python]
+    distros: [fedora, tumbleweed, alpine]
+
+  # i386 keeps 32-bit long/time_t truncation bugs (e.g. the openSUSE i586
+  # shr_format_ts() bug) covered in CI.
+  - name: "nvme-cli-{distro}-cross-{arch}"
+    kind: cross
+    description: "nvme-cli CI cross build container ({distro}, {arch})"
+    bundles: [cross]
+    foreign_packages: [libjson-c-dev]
+    distros: [ubuntu]
+    arches: [armhf, ppc64le, s390x, i386]
