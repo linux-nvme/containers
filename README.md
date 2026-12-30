@@ -8,8 +8,16 @@ projects, [nvme-cli](https://github.com/linux-nvme/nvme-cli) and
 [nvmetcli](https://github.com/linux-nvme/nvmetcli). They have everything needed
 to build and test these projects.
 
-This repository only has the package lists, in [projects/](projects). The images
-are built with [ci-containers](https://github.com/linux-nvme/ci-containers).
+This repository has the configuration of the images, they are built with
+[ci-containers](https://github.com/linux-nvme/ci-containers):
+
+| | |
+|---|---|
+| [projects/](projects) | The images of each project and their packages |
+| [bundles.yaml](bundles.yaml) | Packages for more than one project |
+| [distros.yaml](distros.yaml) | The base images, e.g. the version of Fedora |
+| [templates/](templates) | The Dockerfile of each distro |
+| [containerdisks/](containerdisks) | How the packages get into the VM disks |
 
 ## Images
 
@@ -55,7 +63,7 @@ Add `--predicate-type https://spdx.dev/Document/v2.3` to check it.
 
 ## Changing an image
 
-Change the package list in [projects/](projects) and open a pull request. It
+Change the files above, e.g. a package list, and open a pull request. It
 builds all images without publishing them. After the merge they are published as
 `next`, and with the next release as `latest`.
 
@@ -63,8 +71,8 @@ To look at the result before, with ci-containers checked out next to this
 repository:
 
 ```
-../ci-containers/generate --config projects list
-../ci-containers/generate --config projects build --name nvme-cli-debian
+../ci-containers/generate list
+../ci-containers/generate build --name nvme-cli-debian
 ```
 
 The format is described in the
