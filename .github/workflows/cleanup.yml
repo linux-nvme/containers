@@ -1,0 +1,31 @@
+---
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Copyright (C) 2026 Daniel Wagner
+#
+# Author: Daniel Wagner <wagi@monom.org>
+
+name: "Cleanup"
+
+# Delete old builds from the registry. Released images are kept.
+
+on:
+  schedule:
+    - cron: "0 0 * * 0"  # At 00:00 on Sunday.
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: 'Only list the versions, do not delete them'
+        type: boolean
+        default: true
+
+permissions:
+  packages: write
+  contents: read
+
+jobs:
+  cleanup:
+    name: Cleanup
+    uses: linux-nvme/ci-containers/.github/workflows/registry.yml@37cd040f0a39cf9f4a96472992dbca7efceb3c70
+    with:
+      dry-run: ${{ inputs.dry-run || false }}

@@ -1,0 +1,36 @@
+---
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Copyright (C) 2026 Daniel Wagner
+#
+# Author: Daniel Wagner <wagi@monom.org>
+
+name: "Build"
+
+# Build all images and publish them as :next. release.yml makes a release of them.
+
+on:
+  push:
+    branches:
+      - main
+
+# One build at a time, so an older one can't finish last and overwrite the :next
+# images. A running build is never cancelled, of the waiting ones only the newest
+# is kept.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  packages: write
+  # To sign and store the attestations.
+  id-token: write
+  attestations: write
+  contents: read
+
+jobs:
+  images:
+    name: Images
+    uses: linux-nvme/ci-containers/.github/workflows/images.yml@37cd040f0a39cf9f4a96472992dbca7efceb3c70
+    with:
+      publish: true

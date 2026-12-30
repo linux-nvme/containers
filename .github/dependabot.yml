@@ -1,0 +1,18 @@
+---
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Copyright (C) 2026 Daniel Wagner
+#
+# Author: Daniel Wagner <wagi@monom.org>
+
+version: 2
+updates:
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # All workflows have to use the same version of ci-containers.
+    groups:
+      ci-containers:
+        patterns:
+          - "linux-nvme/ci-containers*"

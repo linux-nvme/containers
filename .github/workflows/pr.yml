@@ -1,0 +1,31 @@
+---
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Copyright (C) 2026 Daniel Wagner
+#
+# Author: Daniel Wagner <wagi@monom.org>
+
+name: "PR build"
+
+# Build the images without publishing them, so e.g. a wrong package name is
+# caught before the merge.
+
+on:
+  pull_request:
+    paths:
+      - 'projects/**'
+      - '.github/workflows/**'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  images:
+    name: Images
+    uses: linux-nvme/ci-containers/.github/workflows/images.yml@37cd040f0a39cf9f4a96472992dbca7efceb3c70
+    with:
+      publish: false

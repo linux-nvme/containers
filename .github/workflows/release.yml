@@ -1,0 +1,37 @@
+---
+# SPDX-License-Identifier: GPL-2.0-only
+#
+# Copyright (C) 2026 Daniel Wagner
+#
+# Author: Daniel Wagner <wagi@monom.org>
+
+name: "Release"
+
+# Release the :next images of the latest commit. They get the version and :latest
+# as additional tags, nothing is built again.
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Version, e.g. v2.0'
+        type: string
+        required: true
+      dry-run:
+        description: 'Only check the images, do not release them'
+        type: boolean
+        default: true
+
+permissions:
+  packages: write
+  attestations: read
+  # For the git tag and the release on GitHub.
+  contents: write
+
+jobs:
+  release:
+    name: Release
+    uses: linux-nvme/ci-containers/.github/workflows/release.yml@37cd040f0a39cf9f4a96472992dbca7efceb3c70
+    with:
+      version: ${{ inputs.version }}
+      dry-run: ${{ inputs.dry-run }}
