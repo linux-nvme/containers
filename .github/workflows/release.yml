@@ -31,7 +31,7 @@ permissions:
 jobs:
   release:
     name: Release
-    uses: linux-nvme/ci-containers/.github/workflows/release.yml@37cd040f0a39cf9f4a96472992dbca7efceb3c70
+    uses: linux-nvme/ci-containers/.github/workflows/release.yml@049389e3d6617646420625e996be9d48be6e88ed
     with:
       version: ${{ inputs.version }}
       dry-run: ${{ inputs.dry-run }}
