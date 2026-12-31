@@ -31,6 +31,6 @@ permissions:
 jobs:
   images:
     name: Images
-    uses: linux-nvme/ci-containers/.github/workflows/images.yml@5b969280fdd7046f736d3fb8b7694f4075f29ca1
+    uses: linux-nvme/ci-containers/.github/workflows/images.yml@42c291629be9619124ad52d85bd9f6f117bea76f
     with:
       publish: true
