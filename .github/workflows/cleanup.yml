@@ -26,6 +26,6 @@ permissions:
 jobs:
   cleanup:
     name: Cleanup
-    uses: linux-nvme/ci-containers/.github/workflows/registry.yml@5b969280fdd7046f736d3fb8b7694f4075f29ca1
+    uses: linux-nvme/ci-containers/.github/workflows/registry.yml@42c291629be9619124ad52d85bd9f6f117bea76f
     with:
       dry-run: ${{ inputs.dry-run || false }}
