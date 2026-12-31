@@ -16,8 +16,6 @@ This repository has the configuration of the images, they are built with
 | [projects/](projects) | The images of each project and their packages |
 | [bundles.yaml](bundles.yaml) | Packages for more than one project |
 | [distros.yaml](distros.yaml) | The base images, e.g. the version of Fedora |
-| [templates/](templates) | The Dockerfile of each distro |
-| [containerdisks/](containerdisks) | How the packages get into the VM disks |
 
 ## Images
 
