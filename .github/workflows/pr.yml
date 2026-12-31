@@ -30,6 +30,6 @@ concurrency:
 jobs:
   images:
     name: Images
-    uses: linux-nvme/ci-containers/.github/workflows/images.yml@42c291629be9619124ad52d85bd9f6f117bea76f
+    uses: linux-nvme/ci-containers/.github/workflows/images.yml@42c291629be9619124ad52d85bd9f6f117bea76f # v2.0
     with:
       publish: false
